@@ -31,8 +31,8 @@ section.alt{background:var(--alt)}
 .btn.gh{background:#24292f;color:#fff}.btn.gh:hover{background:#000}
 .btn .ic{width:17px;height:17px;flex:none}
 #float{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;gap:10px}
-#float .btn{width:46px;height:46px;min-height:0;padding:0;border-radius:12px;box-shadow:0 10px 24px -10px rgba(15,23,42,.5);transition:transform .2s,background .2s}#float .btn:hover{transform:translateY(-2px)}
-#float .fl-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#float .bchip{margin:0;width:26px;height:26px}#float .bchip .ic{width:17px;height:17px}
+#float .btn{width:46px;height:46px;min-height:0;padding:0;border-radius:50%;box-shadow:0 10px 24px -10px rgba(15,23,42,.5);transition:transform .2s,background .2s}#float .btn:hover{transform:translateY(-2px)}
+#float .fl-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}#float .bchip{margin:0;width:26px;height:26px;border-radius:50%}#float .bchip .ic{width:17px;height:17px}
 @media (max-width:600px){#float{right:12px;bottom:12px;gap:8px}#float .btn{width:42px;height:42px}}
 .bchip{width:24px;height:24px;border-radius:6px;background:#fff;display:grid;place-items:center;flex:none;margin-left:-4px}.bchip .ic{width:16px;height:16px}.bchip.li{color:#0a66c2}.bchip.gh{color:#24292f}
 .chip{font-size:.86rem;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--soft)}
@@ -44,6 +44,25 @@ section.alt{background:var(--alt)}
 </style>
 <style>
 :root[data-pal=teal]{--blue:#0f766e;--blue-d:#134e4a;--blue-s:#f0fdfa;--hero-s:#f0fdfa;--acc-bd:#99f6e4;--acc-l:#5eead4;--acc-l-a:rgba(15,118,110,.16);--acc-a12:rgba(15,118,110,.12);--acc-a45:rgba(15,118,110,.45);--acc-a0:rgba(15,118,110,0);--navy:#042f2e;--on-dark:#a3c9c5;--on-dark-m:#7da7a2}
+.newb{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--blue);color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.02em;vertical-align:2px;animation:nb 2.4s ease-in-out infinite}
+@keyframes nb{0%,100%{box-shadow:0 0 0 0 var(--acc-a45)}50%{box-shadow:0 0 0 5px var(--acc-a0)}}
+.toast{position:fixed;left:20px;bottom:20px;z-index:80;width:min(400px,calc(100vw - 140px));display:flex;gap:14px;align-items:flex-start;padding:18px 18px 16px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:14px;box-shadow:0 24px 50px -18px rgba(15,23,42,.45);animation:tin .5s cubic-bezier(.2,.7,.2,1)}
+.toast[hidden]{display:none}
+.toast.out{animation:tout .3s ease forwards}
+@keyframes tin{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes tout{to{opacity:0;transform:translateY(16px)}}
+.t-ic{width:42px;height:42px;border-radius:12px;background:var(--blue-s);color:var(--blue);display:grid;place-items:center;flex:none}
+.t-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.t-k{font-size:.72rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.06em}
+.t-tx b{font-size:1rem;color:var(--ink)}
+.t-d{font-size:.86rem;color:var(--soft);line-height:1.45}
+.t-act{display:flex;gap:8px;margin-top:10px}
+.t-go{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;min-height:38px;border-radius:9px;background:var(--blue-d);color:#fff;font-weight:600;font-size:.86rem;text-decoration:none}
+.t-go:hover{background:var(--blue)}.t-go .ar{transition:transform .25s}.t-go:hover .ar{transform:translateX(3px)}
+.t-later{padding:8px 12px;min-height:38px;border-radius:9px;border:1px solid var(--line-2);background:#fff;color:var(--soft);font:600 .86rem Inter,sans-serif;cursor:pointer}
+.t-x{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;background:none;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer;border-radius:6px}.t-x:hover{color:var(--ink);background:var(--alt)}
+@media (max-width:600px){.toast{left:12px;right:12px;bottom:66px;width:auto}}
+@media (prefers-reduced-motion:reduce){.newb{animation:none}}
 /* polish + motion */
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--blue),var(--acc-l));transform-origin:0 50%;transform:scaleX(0);z-index:60}
 header.nav{transition:box-shadow .25s,background .25s}header.nav.scrolled{box-shadow:0 6px 20px -12px rgba(15,23,42,.25)}
@@ -82,6 +101,13 @@ nav.links a{position:relative}nav.links a::after{content:"";position:absolute;le
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden>
+  <span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg></span>
+  <span class="t-tx"><span class="t-k">Just added</span><b>2 new product case studies</b><span class="t-d">How I surfaced 70% of buried correct results, and got claim breakdown right 85% of the time.</span>
+    <span class="t-act"><a class="t-go" href="#case-studies">Read now <span class="ar">→</span></a><button type="button" class="t-later">Later</button></span></span>
+  <button type="button" class="t-x" aria-label="Dismiss">×</button>
+</div>
+
 <div id="float" aria-label="Profiles"><a class="btn pri fl" aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/swapniltyagi/" target="_blank" rel="noopener"><span class="bchip li"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><span class="fl-t">LinkedIn</span></a><a class="btn pri fl" aria-label="GitHub" title="GitHub" href="https://github.com/bensamurai90" target="_blank" rel="noopener"><span class="bchip gh"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></span><span class="fl-t">GitHub</span></a></div>
 
 <style>
@@ -89,10 +115,11 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);bac
 .nav-in{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
 .brand{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:1.08rem;text-decoration:none;letter-spacing:-.01em}
 .brand{display:inline-flex;align-items:center}.brole{font-family:Inter,sans-serif;font-weight:500;font-size:.88rem;color:var(--muted);letter-spacing:0;margin-left:12px;padding-left:12px;border-left:1px solid var(--line-2);white-space:nowrap}
-@media (max-width:1060px) and (min-width:901px){.brole{display:none}}
+@media (max-width:1340px) and (min-width:901px){.brole{display:none}}
+.brand{white-space:nowrap}
 @media (max-width:420px){.brole{font-size:.78rem;margin-left:8px;padding-left:8px}}
 nav.links{display:flex;gap:2px;font-size:.9rem}
-nav.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radius:6px}nav.links a:hover,nav.links a.on{color:var(--ink);background:var(--alt)}
+nav.links a{color:var(--soft);text-decoration:none;padding:8px 10px;border-radius:6px;white-space:nowrap}nav.links a:hover,nav.links a.on{color:var(--ink);background:var(--alt)}
 .menu{display:none;background:#fff;border:1px solid var(--line-2);border-radius:8px;width:44px;height:44px;cursor:pointer;font-size:1.1rem;color:var(--ink)}
 @media (max-width:900px){nav.links{display:none}nav.links.open{display:flex;position:absolute;top:62px;right:16px;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:var(--shadow)}.menu{display:inline-flex;align-items:center;justify-content:center}}
 @media (max-width:480px){.nav-in{padding:10px 18px}}
@@ -105,6 +132,7 @@ nav.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radiu
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#building">Work</a>
+      <a href="#case-studies">Case studies<span class="newb">New</span></a>
       <a href="#projects">Projects</a>
       <a href="#recognition">Recognition</a>
       <a href="#education">Education</a>
@@ -138,7 +166,7 @@ nav.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radiu
       <div>
         <h1 class="h-in d1">Swapnil Tyagi</h1>
         <p class="title h-in d2">Product Associate · AI Product Management</p>
-        <p class="lead h-in d3">I take GenAI features from requirements to release on a B2B AI SaaS platform: an LLM-as-a-Judge evaluation pipeline that lifted accuracy by 70%, a conversational AI assistant, and an AI retrieval pipeline that searches and ranks external sources. Open to exciting new opportunities in Product and AI Product Management, building both AI-powered and non-AI-powered products.</p>
+        <p class="lead h-in d3">I take GenAI features from requirements to release on a B2B AI SaaS platform: an LLM-as-a-Judge audit pipeline in Deep Research 2.0, a conversational AI assistant, and an AI retrieval pipeline that searches and ranks external sources. Open to exciting new opportunities in Product and AI Product Management, building both AI-powered and non-AI-powered products.</p>
         <div class="cta h-in d4">
           <a class="btn pri" href="#building">View my work <span class="ar">→</span></a>
           <a class="btn pri" href="https://drive.google.com/file/d/18XiDwzo62qv4pI4jMabSJA5cy8Iosedv/view?usp=sharing" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Resume</a>
@@ -192,14 +220,14 @@ nav.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radiu
 <style>
 .tl{position:relative;padding-left:30px}
 .tl::before{content:"";position:absolute;left:6px;top:12px;bottom:12px;width:2px;background:var(--line)}
-.tl-item{position:relative;margin-bottom:16px;padding:20px 22px}.tl-item:last-child{margin-bottom:0}
+.tl-item{position:relative;margin-bottom:20px;padding:22px 24px}.tl-item:last-child{margin-bottom:0}
 .tl-item::before{content:"";position:absolute;left:-29px;top:32px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--line-2)}
 .tl-item:first-child::before{border-color:var(--blue);background:var(--blue)}
 .tl-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:14px}
 .tl-co{display:flex;align-items:center;gap:16px}
 .tl-item h3{font-size:1.12rem}.tl-item .org{color:var(--muted);font-size:.92rem}
 .when{font-size:.82rem;font-weight:500;color:var(--soft)}
-.tl-item ul{margin:0;padding-left:18px;color:var(--soft);font-size:.95rem}.tl-item li{margin-bottom:6px}
+.tl-item ul{margin:0;padding-left:18px;color:var(--soft);font-size:.95rem}.tl-item li{margin-bottom:8px}
 .tl-item li b{color:var(--ink);font-weight:600}
 .tl-item .sub-ul{margin:6px 0 0;padding-left:18px;list-style:circle}
 .earlier{margin-top:14px;padding:14px 16px;border-radius:8px;background:var(--alt);border:1px solid var(--line)}.earlier .e-h{display:block;font-size:.8rem;font-weight:600;color:var(--blue-d);margin-bottom:8px}.earlier ul{font-size:.92rem}
@@ -216,28 +244,22 @@ nav.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radiu
       <div class="tl-item card rv">
         <div class="tl-top"><div class="tl-co"><span class="plate"><img src="logo-xlscout.png" alt="XLSCOUT logo"></span><div><h3>Product Associate - AI &amp; Digital Transformation</h3><div class="org">XLSCOUT · Hybrid</div></div></div><span class="when">Aug 2026 – Present</span></div>
         <ul>
-          <li>Drive <b>requirements gathering, backlog management and user-story refinement</b> across the platform lifecycle, through release and post-release monitoring.</li>
-          <li>Work across <b>stakeholder management, business validation, defect tracking and KPI reporting</b> to improve platform experience and usability.</li>
-          <li>Worked on the <b>LLM-as-a-Judge evaluation pipeline</b>, a major part of Deep Research 2.0 in the ClaimChart LLM module: it reviews and ranks hundreds of AI-generated outputs with explainable reasoning, <b>raising accuracy by 70%</b>.</li>
-          <li>Co-developed <b>Talk to ClaimChart</b>, a conversational AI assistant that lets users query their cases in plain language.</li>
-          <li>Built the <b>NPL module</b>, an AI retrieval pipeline that searches papers, products, news and standards and ranks results; a core part of two products, Invalidator LLM and Novelty LLM.</li>
-          <li>Handle custom cases for <b>enterprise clients</b> with very large patent portfolios.</li>
+          <li>Product owner of the <b>ClaimChart LLM</b> module, working with the backend, frontend and data science teams.</li>
+          <li>Gather requirements, manage the backlog and refine user stories through release; handle stakeholders, business validation, defect tracking and KPI reporting.</li>
+          <li>Prototyped the <b>LLM-as-a-Judge audit</b> and took it to production in Deep Research 2.0: 70% of correct products that 1.0 had ranked low now land in High or Medium confidence. <a class="cs-link" href="#case-audit">Case study</a></li>
+          <li>Developed the <b>NPL module</b> (AI retrieval for Invalidator LLM and Novelty LLM) and helped develop <b>Talk to ClaimChart</b>, a conversational assistant.</li>
         </ul>
         <div class="earlier"><span class="e-h">Developed for XLSCOUT while I was still at TT Consultants</span>
         <ul>
-          <li>Improved <b>key-feature breakdown of claims by 85%</b> using LLM-driven, context-based chunking.</li>
+          <li>Proposed a <b>regex + LLM claim breakdown</b> for patents from China, Japan and Korea: 85% perfect in human review. <a class="cs-link" href="#case-kf">Case study</a></li>
         </ul></div>
       </div>
       <div class="tl-item card rv">
         <div class="tl-top"><div class="tl-co"><span class="plate"><img src="logo-tt.png" alt="TT Consultants logo"></span><div><h3>Product Strategist - AI &amp; Digital Transformation</h3><div class="org">TT Consultants · Hybrid</div></div></div><span class="when">Jan 2025 – Aug 2026</span></div>
         <ul>
-          <li>Built <b>proposal and budget automation</b> for pre-project client proposals: <b>2–3 hours of manual work cut to about 5 minutes</b>, and better coordination between Business Development Managers, Operations and clients.</li>
-          <li>Automated <b>File History Analysis</b> for TTC operations: a report that took 2–3 hours of manual work on the USPTO site now comes out in <b>under 10 minutes</b>.</li>
-          <li>Automated <b>Broadest Claim Identification</b> across large portfolios for TTC operations.</li>
-          <li>Evaluated and benchmarked AI products and LLMs for performance, reliability and fit with internal product workflows.</li>
-          <li>Worked with the XLSCOUT product team, feeding back continuous user insight to improve features.</li>
-          <li>Designed and tested AI-driven workflows that made operations teams faster and more efficient.</li>
-          <li>Contributed to automation of operational processes, cutting manual effort and turnaround time.</li>
+          <li>Built <b>proposal and budget automation</b> for pre-project client proposals: <b>2–3 hours cut to about 5 minutes</b>.</li>
+          <li>Automated <b>File History Analysis</b> (2–3 hours to <b>under 10 minutes</b>) and <b>Broadest Claim Identification</b> for TTC operations.</li>
+          <li>Benchmarked AI products and LLMs, and fed user insight back to the XLSCOUT product team.</li>
           <li>Received the <b>Top Performing Intern Award</b> (Q2 2025).</li>
         </ul>
       </div>
@@ -262,15 +284,18 @@ nav.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radiu
 </section>
 
 <style>
-.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .wk.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.wi{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.wi{padding:20px 22px;display:flex;flex-direction:column;gap:6px}
 .wi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .wi h3{font-size:1.02rem;letter-spacing:-.01em}
 .wi .tag{font-size:.76rem;font-weight:600;color:var(--muted)}
 .wi p{margin:0;color:var(--soft);font-size:.9rem;line-height:1.55}
 .m{flex:none;font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:6px;color:var(--blue-d);background:var(--blue-s);white-space:nowrap}
-.m.g{color:#166534;background:#dcfce7}.m.a{color:#92400e;background:#fef3c7}
+.m.g{color:#166534;background:#dcfce7}
+.pw{margin:4px 0 0;display:grid;gap:2px}.pw dt{font-size:.72rem;font-weight:700;color:var(--blue-d);margin-top:6px}.pw dd{margin:0;color:var(--soft);font-size:.9rem;line-height:1.55}
+.cs-link{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}.cs-link:hover{text-decoration:underline}.card-cs{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 16px;min-height:40px;border-radius:10px;background:var(--blue-d);color:#fff;font-weight:600;font-size:.88rem;text-decoration:none;box-shadow:0 8px 18px -10px rgba(19,78,74,.7);transition:background .25s,transform .25s}.card-cs:hover{background:var(--blue);transform:translateY(-2px)}.card-cs .ar{transition:transform .25s}.card-cs:hover .ar{transform:translateX(4px)}
+.wi .gl{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--muted)}.m.a{color:#92400e;background:#fef3c7}
 .grp{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
 .grp h3{font-size:1.2rem}.grp p{margin:0;font-size:.86rem;color:var(--muted)}
 .grp .plate{width:96px;height:38px;padding:5px 8px}
@@ -279,29 +304,282 @@ nav.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radiu
 </style>
 <section id="building">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Product work</h2><p class="sub">AI features I've helped ship</p><p>GenAI features on XLSCOUT's B2B AI SaaS platform, plus operations automation at TT Consultants.</p></div>
+    <div class="sec-head rv"><h2>Product work</h2><p class="sub">AI features I've helped ship</p></div>
 
     <div class="grp rv"><span class="plate"><img src="logo-xlscout.png" alt="XLSCOUT logo"></span><div><h3>At XLSCOUT</h3><p>Aug 2026 – present</p></div></div>
     <div class="wk">
-      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">LLM evaluation · Deep Research 2.0</div><h3>LLM-as-a-Judge evaluation pipeline</h3></div><span class="m g">Completed · 70% accuracy</span></div><p>A major part of Deep Research 2.0 in ClaimChart LLM. It audits and ranks hundreds of AI-generated claim charts with overall and in-depth reasoning, showing which market products may infringe a client's patents.</p></div>
-      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Search &amp; retrieval · AI pipeline</div><h3>NPL module</h3></div><span class="m g">Completed</span></div><p>An AI retrieval pipeline that searches papers, products, company news and standards, then maps and ranks results against an invention. Powers two products: Invalidator LLM and Novelty LLM.</p></div>
-      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Conversational AI</div><h3>Talk to ClaimChart</h3></div><span class="m g">Completed</span></div><p>A conversational AI assistant on top of ClaimChart LLM, so users can ask about their cases in plain language.</p></div>
-      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Enterprise delivery</div><h3>Custom enterprise cases</h3></div><span class="m">Ongoing</span></div><p>Hands-on delivery for enterprise clients with very large portfolios, where the standard product flow isn't enough.</p></div>
-    </div>
-
-    <div class="grp rv"><span class="plate"><img src="logo-xlscout.png" alt="XLSCOUT logo"></span><div><h3>For XLSCOUT, while I was still at TT Consultants</h3><p>Jan 2025 – Aug 2026</p></div></div>
-    <div class="wk">
-      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">LLM · Context-based chunking</div><h3>Key-feature breakdown</h3></div><span class="m g">Completed · 85% accuracy</span></div><p>Improved key-feature breakdown of claims using LLM-driven, context-based chunking.</p></div>
+      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">LLM evaluation · Deep Research 2.0</div><h3>LLM-as-a-Judge evaluation pipeline</h3></div><span class="m g">Completed</span></div>
+        <dl class="pw"><dt>Problem</dt><dd>Deep Research 1.0 found the right product but often ranked it too low.</dd><dt>What it does</dt><dd>Audits and re-ranks every AI-generated claim chart, with reasons.</dd></dl><p class="gl">A claim chart maps a patent's claims to a product's features, to show whether the product may infringe.</p><a class="card-cs" href="#case-audit">Read case study <span class="ar">→</span></a></div>
+      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Search &amp; retrieval · AI pipeline</div><h3>NPL module</h3></div><span class="m g">Completed</span></div>
+        <dl class="pw"><dt>Problem</dt><dd>Prior art outside patents is scattered across papers, products, news and standards.</dd><dt>What it does</dt><dd>Searches these sources and ranks results against an invention, for Invalidator LLM and Novelty LLM.</dd></dl><p class="gl">NPL means non-patent literature: any public evidence that is not itself a patent.</p></div>
+      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Conversational AI</div><h3>Talk to ClaimChart</h3></div><span class="m g">Completed</span></div>
+        <dl class="pw"><dt>Problem</dt><dd>Getting answers meant working through the system and its charts.</dd><dt>What it does</dt><dd>A conversational assistant for asking about cases in plain language.</dd></dl></div>
+      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Enterprise delivery</div><h3>Custom enterprise cases</h3></div><span class="m">Ongoing</span></div>
+        <dl class="pw"><dt>Problem</dt><dd>Very large portfolios need analysis the standard flow doesn't cover.</dd><dt>What it does</dt><dd>Hands-on, tailored delivery for these enterprise clients.</dd></dl></div>
     </div>
 
     <div class="grp rv"><span class="plate"><img src="logo-tt.png" alt="TT Consultants logo"></span><div><h3>At TT Consultants: operations automation</h3><p>Jan 2025 – Aug 2026</p></div></div>
     <div class="wk c3">
-      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Sales &amp; operations</div><h3>Proposal &amp; budget automation</h3></div><span class="m g">2–3 hrs → ~5 min</span></div><p>Automated pre-project client proposals and budgets, and connected Business Development Managers, Operations and clients more closely.</p></div>
-      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Operations · USPTO</div><h3>File History Analysis</h3></div><span class="m g">2–3 hrs → &lt;10 min</span></div><p>Automated file history analysis from the USPTO site into a ready report.</p></div>
-      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Operations · Scale</div><h3>Broadest Claim Identification</h3></div><span class="m g">Automated</span></div><p>Automated finding the broadest claims across large portfolios.</p></div>
+      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Sales &amp; operations</div><h3>Proposal &amp; budget automation</h3></div><span class="m g">2–3 hrs → ~5 min</span></div>
+        <dl class="pw"><dt>Problem</dt><dd>Each pre-project proposal and budget took 2–3 hours by hand.</dd><dt>What it does</dt><dd>Generates them in about 5 minutes, linking BDMs, Operations and clients.</dd></dl></div>
+      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Operations · USPTO</div><h3>File History Analysis</h3></div><span class="m g">2–3 hrs → &lt;10 min</span></div>
+        <dl class="pw"><dt>Problem</dt><dd>2–3 hours of manual work on the USPTO site per report.</dd><dt>What it does</dt><dd>Produces the report in under 10 minutes.</dd></dl></div>
+      <div class="wi card hov rv"><div class="wi-top"><div><div class="tag">Operations · Scale</div><h3>Broadest Claim Identification</h3></div><span class="m g">Automated</span></div>
+        <dl class="pw"><dt>Problem</dt><dd>Finding the broadest claims in a large portfolio was manual.</dd><dt>What it does</dt><dd>Identifies them automatically.</dd></dl></div>
     </div>
   </div>
 </section>
+
+<style>
+.cs{padding:0;overflow:hidden}
+.cs-head{padding:28px 30px;background:linear-gradient(135deg,var(--navy),var(--blue-d));color:#fff}
+.cs-head .tag{color:var(--acc-l);font-size:.8rem;font-weight:600}
+.cs-head h3{color:#fff;font-size:clamp(1.35rem,2.6vw,1.8rem);margin:6px 0 10px;max-width:30ch}
+.cs-head p{margin:0;color:var(--on-dark);max-width:70ch;font-size:.98rem}
+.cs-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.cs-kpi{padding:20px 24px;border-left:1px solid var(--line)}.cs-kpi:first-child{border-left:0}
+.cs-kpi .n{font-family:"Inter Tight",sans-serif;font-weight:700;font-size:clamp(1.6rem,3vw,2.1rem);color:var(--blue);line-height:1.1}
+.cs-kpi .l{font-size:.85rem;color:var(--muted);margin-top:4px}
+.cs-body{padding:26px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 40px}
+.cs-body h4{font-family:"Inter Tight",sans-serif;font-size:1.02rem;margin:0 0 8px;color:var(--ink)}
+.cs-body p{margin:0;color:var(--soft);font-size:.94rem}
+.cs-full{grid-column:1/-1}
+.steps{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps li{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--alt)}
+.steps .sn{width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:.78rem;display:inline-grid;place-items:center;margin-bottom:8px}
+.steps b{display:block;font-size:.95rem;margin-bottom:4px}.steps span{font-size:.88rem;color:var(--soft)}
+.ba2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center;margin-top:6px}
+.rank{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.rank .rh{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:8px}
+.rank ol{margin:0;padding-left:20px;font-size:.88rem;color:var(--soft)}.rank li{margin:3px 0}
+.rank li.ok{color:var(--ink);font-weight:600}
+.conf{font-size:.7rem;font-weight:700;padding:1px 7px;border-radius:5px;margin-left:6px}
+.c-h{background:#dcfce7;color:#166534}.c-m{background:#fef3c7;color:#92400e}.c-l{background:#fee2e2;color:#991b1b}
+.ba-arrow{font-size:1.4rem;color:var(--blue);font-weight:700}
+.illus{font-size:.78rem;color:var(--muted);margin-top:8px}
+.io{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:6px}
+.io div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--alt)}
+.io div b{display:block;font-size:.8rem;color:var(--blue-d);margin-bottom:6px}
+.io ul{margin:0;padding-left:18px;font-size:.88rem;color:var(--soft)}
+.io .mid{display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:700;font-size:.85rem;text-align:center;border:0;padding:12px}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.post{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.post:hover{border-color:var(--line-2);box-shadow:var(--shadow);transform:translateY(-2px)}
+.post .pi{width:36px;height:36px;border-radius:8px;background:#0a66c2;color:#fff;display:grid;place-items:center;flex:none}.post .pi .ic{width:18px;height:18px}
+.post .pt{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.post .ps{font-size:.76rem;color:var(--muted);font-weight:600}.post b{font-size:.96rem;color:var(--ink)}.post .pd{font-size:.86rem;color:var(--soft)}
+.post .pa{flex:none;font-size:.82rem;font-weight:600;color:var(--blue);white-space:nowrap;margin-top:2px}
+@media (max-width:860px){.posts{grid-template-columns:1fr}}
+@media (max-width:480px){.post{flex-wrap:wrap}.post .pa{margin-left:50px}}
+.cs + .cs{margin-top:28px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--alt);display:flex;flex-direction:column;gap:6px}
+.opt.pick{border-color:var(--blue);background:var(--blue-s)}
+.opt .ot{font-weight:700;font-size:.95rem;color:var(--ink)}
+.opt p{margin:0;font-size:.88rem;color:var(--soft)}
+.opt .oc{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);font-weight:600}
+.oc.no{color:#991b1b}.oc.yes{color:#166534}
+@media (max-width:860px){.opts{grid-template-columns:1fr}}
+.cs-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.csc{display:flex;flex-direction:column;gap:10px;padding:26px;text-decoration:none;color:inherit;cursor:pointer;position:relative;overflow:hidden;transition:border-color .25s,box-shadow .25s,transform .25s}
+.csc::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--acc-l))}
+.csc:hover{border-color:var(--line-2);box-shadow:var(--shadow);transform:translateY(-3px)}
+.csc-tag{font-size:.78rem;font-weight:600;color:var(--muted)}
+.csc h3{font-size:1.3rem;line-height:1.25}
+.csc p{margin:0;color:var(--soft);font-size:.95rem}
+.csc-k{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.csc-k span{font-size:.82rem;color:var(--soft);background:var(--blue-s);border:1px solid var(--acc-bd);border-radius:8px;padding:6px 10px}
+.csc-k b{color:var(--blue-d);font-family:"Inter Tight",sans-serif;font-size:.95rem}
+.csc-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:11px 20px;min-height:44px;border-radius:10px;background:var(--blue-d);color:#fff;font-weight:600;font-size:.95rem;position:relative;overflow:hidden;box-shadow:0 8px 20px -10px rgba(19,78,74,.7);transition:background .25s,box-shadow .25s,transform .25s}
+.csc-go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+.csc:hover .csc-go{background:var(--blue);transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(19,78,74,.8)}
+.csc-go .ar{transition:transform .25s}
+.csc:hover .ar{transform:translateX(4px)}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center}
+.modal[hidden]{display:none}
+.modal-bg{position:absolute;inset:0;background:rgba(10,20,30,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:mfade .25s ease}
+.modal-box{position:relative;width:min(80vw,1160px);height:85vh;background:#fff;border-radius:16px;box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden;animation:mpop .3s cubic-bezier(.2,.7,.2,1)}
+.modal-scroll{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(15,23,42,.28) transparent}
+.modal-scroll::-webkit-scrollbar{width:10px}
+.modal-scroll::-webkit-scrollbar-track{background:transparent;margin:18px 0}
+.modal-scroll::-webkit-scrollbar-thumb{background:rgba(15,23,42,.25);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+.modal-scroll::-webkit-scrollbar-thumb:hover{background:rgba(15,23,42,.4);background-clip:padding-box}
+.modal-x{position:absolute;top:18px;right:30px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.modal-x:hover{background:#fff}
+.modal .cs-head{padding-right:96px}
+@keyframes mfade{from{opacity:0}}
+@keyframes mpop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+body.modal-open{overflow:hidden}
+@media (max-width:860px){.cs-cards{grid-template-columns:1fr}.modal-box{width:94vw;height:90vh;border-radius:14px}.modal-x{top:14px;right:20px;width:40px;height:40px}.modal .cs-head{padding-right:72px}}
+.role{background:var(--blue-s);border:1px solid var(--acc-bd);border-radius:12px;padding:18px 20px}
+.role .role-t{color:var(--ink);font-weight:500;margin:0 0 10px}
+.csc-role{font-size:.85rem;font-weight:600;color:var(--blue-d);margin-top:-4px}
+.res{margin:0;padding-left:18px;color:var(--soft);font-size:.94rem}.res li{margin-bottom:6px}.res b{color:var(--ink)}
+@media (max-width:860px){.cs-body{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.cs-kpis{grid-template-columns:1fr}.cs-kpi{border-left:0;border-top:1px solid var(--line)}.cs-kpi:first-child{border-top:0}.ba2,.io{grid-template-columns:1fr}.ba-arrow{transform:rotate(90deg);justify-self:center}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.cs-head,.cs-body{padding:22px}}
+</style>
+<section id="case-studies" class="alt">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Case studies</h2><p class="sub">How I approach product problems</p></div>
+    <div class="cs-cards">
+      <a class="csc card rv" href="#case-audit" data-case="case-audit">
+        <span class="csc-tag">XLSCOUT · ClaimChart LLM · Deep Research 2.0</span><span class="csc-role">My role: APM and product owner, ClaimChart LLM</span>
+        <h3>Fixing the ranking problem in AI patent-infringement search</h3>
+        <p>Deep Research 1.0 usually found the right product but ranked it too low. An LLM-as-a-Judge audit now re-checks every claim chart and sorts results by confidence.</p>
+        <div class="csc-k"><span><b>70%</b> of low-ranked correct products now High or Medium</span><span><b>85–90%</b> recall was already there</span></div>
+        <span class="csc-go">Read case study <span class="ar">→</span></span>
+      </a>
+      <a class="csc card rv" href="#case-kf" data-case="case-kf">
+        <span class="csc-tag">XLSCOUT · Built while at TT Consultants · LLM + regex</span><span class="csc-role">My role: product associate, reporting to the founder</span>
+        <h3>Making claim breakdown work for non-English patents</h3>
+        <p>Regex chunking failed on patents from China, Japan and Korea. I proposed LLM context-based chunking; a regex + LLM hybrid got it right.</p>
+        <div class="csc-k"><span><b>85%</b> perfect breakdowns, human-verified</span><span><b>3</b> approaches compared</span></div>
+        <span class="csc-go">Read case study <span class="ar">→</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+<div class="modal" id="m-case-audit" role="dialog" aria-modal="true" aria-labelledby="t-audit" hidden><div class="modal-bg" data-close></div><div class="modal-box"><button type="button" class="modal-x" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="modal-scroll"><article class="cs" id="case-audit">
+      <div class="cs-head">
+        <div class="tag">XLSCOUT · ClaimChart LLM · Deep Research 2.0</div>
+        <h3 id="t-audit">Fixing the ranking problem in AI patent-infringement search</h3>
+        <p>Deep Research 1.0 usually found the right product but often ranked it too low. We added an LLM-as-a-Judge audit that re-checks every AI-generated claim chart and sorts results into High, Medium and Low confidence. On past cases, 70% of correct products that had been ranked low moved into High or Medium confidence.</p>
+      </div>
+      <div class="cs-kpis">
+        <div class="cs-kpi"><div class="n">85–90%</div><div class="l">of cases where 1.0 already captured the correct product: finding wasn't the problem</div></div>
+        <div class="cs-kpi"><div class="n">70%</div><div class="l">of previously low-ranked correct products now in High or Medium confidence</div></div>
+        <div class="cs-kpi"><div class="n">3 stages</div><div class="l">Dev → stage → prod, with testing at each step before launch</div></div>
+      </div>
+      <div class="cs-body">
+        <div>
+          <h4>Context</h4>
+          <p>ClaimChart LLM helps patent holders find products that may infringe their patent. Deep Research 1.0 searched the market and produced an AI-generated claim chart for every candidate product. That often meant hundreds of products per patent, or 30–40 in niche categories where few products came after the patent's earliest priority date.</p>
+        </div>
+        <div>
+          <h4>The real problem</h4>
+          <p>Deep Research 1.0 captured the correct product 85–90% of the time. The issue was ranking order: correct products often sat low in the list, so users had to work through many charts to reach the ones that mattered.</p>
+        </div>
+        <div class="cs-full role">
+          <h4>My role</h4>
+          <p class="role-t">Associate Product Manager and product owner of the ClaimChart LLM module, working with the backend, frontend and data science teams.</p>
+          <ul class="res">
+            <li>Operations and clients were both reporting the ranking issue.</li>
+            <li>I worked directly with Senior PM Manish Verma; together we proposed the solution to the CTO and founder.</li>
+            <li>I wrote the first audit prompt myself and refined it by trial and error until it gave reliable results.</li>
+            <li>I then handed it to the development team and we decided what should stay with the LLM and what could be hard-coded.</li>
+          </ul>
+        </div>
+        <div class="cs-full">
+          <h4>Key insight</h4>
+          <p>Because the right product was usually already in the results, the biggest lever wasn't searching harder. It was re-judging what had been found, strictly and with reasons a user can check.</p>
+        </div>
+        <div class="cs-full">
+          <h4>What the audit looks at and returns</h4>
+          <div class="io">
+            <div><b>Inputs, for each AI-generated claim chart</b><ul><li>The verbatim evidence used</li><li>The claim element it was mapped to</li><li>The AI-generated summary</li></ul></div>
+            <div class="mid">LLM-as-a-Judge<br>with strict audit rules</div>
+            <div><b>Outputs</b><ul><li>Overall reasoning for the product</li><li>Claim element-by-element reasoning</li><li>Deep Research confidence: High, Medium or Low</li><li>A new ranking order</li></ul></div>
+          </div>
+        </div>
+        <div class="cs-full">
+          <h4>How we built and shipped it</h4>
+          <ol class="steps">
+            <li><span class="sn">1</span><b>Hear the problem</b><span>Operations and clients both flagged poor ranking.</span></li>
+            <li><span class="sn">2</span><b>Pitch the fix</b><span>With Senior PM Manish Verma, I proposed the audit to the CTO and founder.</span></li>
+            <li><span class="sn">3</span><b>Prototype the prompt</b><span>I iterated the audit prompt by trial and error on past cases.</span></li>
+            <li><span class="sn">4</span><b>Validate with analysts</b><span>Analysts gave promising feedback on the results.</span></li>
+            <li><span class="sn">5</span><b>Split LLM vs code</b><span>With the dev team, decided what stays with the LLM and what gets hard-coded.</span></li>
+            <li><span class="sn">6</span><b>Ship and launch</b><span>Dev → stage → prod with testing at each stage, then launched in Deep Research 2.0.</span></li>
+          </ol>
+        </div>
+        <div class="cs-full">
+          <h4>Before and after</h4>
+          <div class="ba2">
+            <div class="rank"><div class="rh">Deep Research 1.0</div><ol><li>Product A</li><li>Product B</li><li>Product C</li><li>Product D</li><li class="ok">Correct product</li></ol></div>
+            <div class="ba-arrow" aria-hidden="true">→</div>
+            <div class="rank"><div class="rh">Deep Research 2.0, after the audit</div><ol><li class="ok">Correct product <span class="conf c-h">High</span></li><li>Product B <span class="conf c-m">Medium</span></li><li>Product A <span class="conf c-m">Medium</span></li><li>Product D <span class="conf c-l">Low</span></li><li>Product C <span class="conf c-l">Low</span></li></ol></div>
+          </div>
+          <p class="illus">Illustration of the change, not real case data.</p>
+        </div>
+        <div class="cs-full">
+          <h4>Results</h4>
+          <ul class="res">
+            <li>On re-run past cases, <b>70% of correct products that 1.0 had ranked low were placed in High or Medium confidence</b>, with a better overall ranking order.</li>
+            <li>Every ranking now comes with <b>overall and claim element-by-element reasoning</b>, so analysts and clients can check it.</li>
+            <li>The audit shipped as a headline part of <b>Deep Research 2.0</b>.</li>
+          </ul>
+        </div>
+        <div class="cs-full">
+          <h4>Launch posts</h4>
+          <div class="posts">
+            <a class="post" href="https://www.linkedin.com/posts/xlscout-claimchart-llm-agentic-ai-for-smarter-ugcPost-7513569049390346240-Ulb0/" target="_blank" rel="noopener"><span class="pi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><span class="pt"><span class="ps">XLSCOUT on LinkedIn</span><b>The next generation of ClaimChart LLM</b><span class="pd">Deep Research and Evidence Validation in one workflow: discover products, check evidence against each claim element, and prioritise the strongest leads.</span></span><span class="pa">View post ↗</span></a>
+            <a class="post" href="https://www.linkedin.com/posts/xlscout-deepresearch-ai-share-7519052389795094528-ZUfn/" target="_blank" rel="noopener"><span class="pi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span><span class="pt"><span class="ps">XLSCOUT on LinkedIn</span><b>Introducing DeepResearch 2.0 in ClaimChart LLM</b><span class="pd">The launch of Deep Research 2.0, where the Audit step cross-checks and assesses what was found, producing an audited evidence pack.</span></span><span class="pa">View post ↗</span></a>
+          </div>
+        </div>
+      </div>
+    </article></div></div></div>
+<div class="modal" id="m-case-kf" role="dialog" aria-modal="true" aria-labelledby="t-kf" hidden><div class="modal-bg" data-close></div><div class="modal-box"><button type="button" class="modal-x" data-close aria-label="Close case study"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="modal-scroll"><article class="cs" id="case-kf">
+      <div class="cs-head">
+        <div class="tag">XLSCOUT · Built while at TT Consultants · LLM + regex</div>
+        <h3 id="t-kf">Making claim breakdown work for non-English patents</h3>
+        <p>XLSCOUT's modules split patent claims into key features with regex rules, which broke down on patents from China, Japan and Korea. I pushed regex as far as it would go, then proposed a small LLM for context-based chunking. Combining the two approaches gave a perfect breakdown in 85% of these patents, verified by people.</p>
+      </div>
+      <div class="cs-kpis">
+        <div class="cs-kpi"><div class="n">85%</div><div class="l">of non-English-jurisdiction patents broken down perfectly, verified by human review</div></div>
+        <div class="cs-kpi"><div class="n">100s</div><div class="l">of patents in the first round of LLM testing, then a larger set for the final version</div></div>
+        <div class="cs-kpi"><div class="n">Regex + LLM</div><div class="l">a hybrid approach after neither method worked well enough on its own</div></div>
+      </div>
+      <div class="cs-body">
+        <div>
+          <h4>Context</h4>
+          <p>Claim charts compare a product against each element, or key feature, of a patent claim. So nearly every analysis in XLSCOUT's modules depends on breaking each claim into the right key features first.</p>
+        </div>
+        <div>
+          <h4>The problem</h4>
+          <p>That breakdown used regex-based chunking. It was poor for patents from non-English jurisdictions such as China, Japan and Korea, where the claims didn't split cleanly into the right features.</p>
+        </div>
+        <div class="cs-full role">
+          <h4>My role</h4>
+          <p class="role-t">Acting as product associate for XLSCOUT while at TT Consultants, in a new Digital Transformation vertical that connected XLSCOUT with TTC's operations team and reported directly to the founder.</p>
+          <ul class="res">
+            <li>I collected the operations team's feedback on poor claim breakdown and raised it with the PM and the founder.</li>
+            <li>I took on the fix myself, working with a developer from XLSCOUT's development team.</li>
+            <li>I brought in the test cases and made small regex changes myself with AI coding tools, which the developer reviewed.</li>
+            <li>When regex hit its limit, I suggested the LLM approach, and we answered the criticism about inconsistent results with a regex + LLM hybrid.</li>
+          </ul>
+        </div>
+        <div class="cs-full">
+          <h4>Three approaches we tried</h4>
+          <div class="opts">
+            <div class="opt"><span class="ot">1 · Better regex</span><p>I brought in test cases and made small regex changes myself with AI coding tools; the developer reviewed them.</p><p class="oc no">It improved under certain conditions, then hit a saturation point.</p></div>
+            <div class="opt"><span class="ot">2 · LLM only</span><p>I suggested context-based chunking with a small LLM, tested on different parameters across hundreds of patents.</p><p class="oc no">Criticised because the breakdown changed on each run, and chunk counts could go over the limit.</p></div>
+            <div class="opt pick"><span class="ot">3 · Regex + LLM</span><p>We combined both approaches to fix the inconsistency, then tested on a larger set of patents, verified by people.</p><p class="oc yes">Perfect breakdown in 85% of non-English-jurisdiction patents.</p></div>
+          </div>
+        </div>
+        <div class="cs-full">
+          <h4>How we got there</h4>
+          <ol class="steps">
+            <li><span class="sn">1</span><b>Collect the feedback</b><span>Gathered operations' reports and raised them with the PM and founder.</span></li>
+            <li><span class="sn">2</span><b>Push regex to its limit</b><span>Brought test cases; made and had reviewed small regex changes.</span></li>
+            <li><span class="sn">3</span><b>Propose an LLM</b><span>Suggested context-based chunking with a small LLM.</span></li>
+            <li><span class="sn">4</span><b>Test on hundreds of patents</b><span>Tried the model on different parameters.</span></li>
+            <li><span class="sn">5</span><b>Answer the criticism</b><span>Combined regex and LLM so results stayed consistent and within the chunk limit.</span></li>
+            <li><span class="sn">6</span><b>Verify at scale</b><span>Tested on more patents, checked by people.</span></li>
+          </ol>
+        </div>
+        <div class="cs-full">
+          <h4>Results</h4>
+          <ul class="res">
+            <li><b>85% of claim breakdowns were perfect</b> for patents from non-English jurisdictions, verified by human review.</li>
+            <li>The hybrid kept the LLM's understanding of context while fixing its inconsistency and keeping chunks within the limit.</li>
+            <li>Key features feed the rest of the analysis, so a better breakdown improves everything built on it.</li>
+          </ul>
+        </div>
+      </div>
+    </article></div></div></div>
+
+
 
 <style>
 .projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -363,7 +641,7 @@ nav.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radiu
   <div class="wrap">
     <div class="sec-head rv"><h2>Recognition</h2><p class="sub">Awards &amp; honours</p></div>
     <div class="awards">
-      <div class="aw card rv"><span class="medal m-star">★</span><div><div class="n">Employee of the Quarter</div><div class="l">Q3 2026</div></div><span></span></div>
+      <div class="aw card rv"><span class="medal m-star">★</span><div><div class="n">Employee of the Quarter</div><div class="l">Q2 2026</div></div><span></span></div>
       <div class="aw card rv"><span class="medal m-star">★</span><div><div class="n">Top Performing Intern Award</div><div class="l">TT Consultants · Q2 2025</div></div><a class="v" href="https://www.linkedin.com/in/swapniltyagi/overlay/Position/2686662602/treasury/?profileId=ACoAADZWkOABeprRPUk9Und5Gn7HWqfNN49q56I" target="_blank" rel="noopener">View certificate</a></div>
       <div class="aw card rv"><span class="medal m-gold">1st</span><div><div class="n">Agrobe case study competition</div><div class="l">Cognizance 2024, IIT Roorkee · precision agriculture in India</div></div><a class="v" href="https://hyperstack.id/credential/738cbcbe-202a-4f2f-87e7-0b05d1f72086" target="_blank" rel="noopener">View certificate</a></div>
       <div class="aw card rv"><span class="medal m-bronze">3rd</span><div><div class="n">Face Guardian case study competition</div><div class="l">Cognizance 2024, IIT Roorkee · AI and deepfake risks</div></div><a class="v" href="https://hyperstack.id/credential/bae37748-e731-4128-a35c-7e30532ee32f" target="_blank" rel="noopener">View certificate</a></div>
@@ -393,7 +671,7 @@ nav.links a{color:var(--soft);text-decoration:none;padding:8px 12px;border-radiu
       <div class="panel card rv">
         <h3>Core skills</h3>
         <div class="chips">
-          <span class="chip">AI product management</span><span class="chip">Requirements gathering</span><span class="chip">Backlog management</span><span class="chip">User story refinement</span><span class="chip">Release &amp; post-release monitoring</span><span class="chip">Stakeholder management</span><span class="chip">Business validation</span><span class="chip">Defect tracking</span><span class="chip">KPI reporting</span><span class="chip">GenAI</span><span class="chip">LLM-as-a-Judge evaluation</span><span class="chip">LLM benchmarking</span><span class="chip">Search &amp; retrieval automation</span><span class="chip">Workflow automation</span><span class="chip">Patent analytics (domain)</span><span class="chip">Python</span><span class="chip">Power BI</span>
+          <span class="chip">AI product management</span><span class="chip">Requirements gathering</span><span class="chip">Backlog management</span><span class="chip">User story refinement</span><span class="chip">Release &amp; post-release monitoring</span><span class="chip">Stakeholder management</span><span class="chip">Business validation</span><span class="chip">Defect tracking</span><span class="chip">KPI reporting</span><span class="chip">GenAI</span><span class="chip">LLM-as-a-Judge evaluation</span><span class="chip">LLM benchmarking</span><span class="chip">Search &amp; retrieval automation</span><span class="chip">Workflow automation</span><span class="chip">Patent analytics (domain)</span><span class="chip">A/B testing</span><span class="chip">Prototyping</span><span class="chip">Power BI</span>
         </div>
       </div>
     </div>
@@ -448,6 +726,44 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.1);padding:
 </section>
 <footer>© <span id="yr">2026</span> Swapnil Tyagi</footer>
 
+<style>
+/* ---- mobile polish ---- */
+@media (max-width:600px){
+  section{padding:52px 0}
+  .sec-head{margin-bottom:24px}
+  /* experience: drop the timeline rail so cards use full width */
+  .tl{padding-left:0}.tl::before,.tl-item::before{display:none}
+  .tl-item{padding:18px}
+  .tl-top{margin-bottom:10px}
+  /* work cards: badge under the title instead of squeezing it */
+  .wi-top{flex-direction:column;gap:8px}
+  .wi .m{align-self:flex-start}
+  .grp{margin:28px 0 12px}
+  /* skills: tighter chips */
+  .chip{font-size:.8rem;padding:5px 10px}
+  /* case study pop-up: near full screen, compact blocks */
+  .modal-box{width:100vw;height:92vh;margin-top:8vh;border-radius:18px 18px 0 0;align-self:end}
+  .modal{place-items:end center}
+  .modal-x{top:12px;right:14px;width:38px;height:38px}
+  .cs-head{padding:22px 18px 20px}.modal .cs-head{padding-right:62px}
+  .cs-body{padding:20px 18px;gap:22px}
+  .cs-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cs-kpi{padding:14px 10px;border-top:0;border-left:1px solid var(--line)}.cs-kpi:first-child{border-left:0}
+  .cs-kpi .n{font-size:1.2rem}.cs-kpi .l{font-size:.72rem;line-height:1.35}
+  .steps{grid-template-columns:1fr;gap:8px}
+  .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:12px 14px}
+  .steps .sn{grid-row:span 2;margin:0}
+  .steps b{margin:0}
+  .role{padding:16px}
+  /* launch posts: logo + text, link underneath */
+  .post{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;flex-wrap:nowrap}
+  .post .pi{grid-row:span 2}
+  .post .pa{grid-column:2;margin:6px 0 0}
+}
+@keyframes sheetup{from{transform:translateY(40px);opacity:0}}
+@media (max-width:600px){.modal-box{animation:sheetup .3s cubic-bezier(.2,.7,.2,1)}}
+
+</style>
 <script>
 {
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -455,6 +771,20 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.1);padding:
   b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
   n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
   document.getElementById('yr').textContent=new Date().getFullYear();
+  const toast=document.getElementById('toast');
+  let seen=false;try{seen=localStorage.getItem('st-cs-toast')==='1'}catch(e){}
+  const hideT=()=>{if(toast.hidden)return;toast.classList.add('out');setTimeout(()=>{toast.hidden=true;toast.classList.remove('out')},300);try{localStorage.setItem('st-cs-toast','1')}catch(e){}};
+  if(!seen&&location.hash!=='#case-studies'){setTimeout(()=>{toast.hidden=false},2500)}
+  toast.addEventListener('click',e=>{if(e.target.closest('.t-x,.t-later,.t-go'))hideT()});
+  const csSec=document.getElementById('case-studies');
+  if(csSec&&'IntersectionObserver' in window){const to2=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){hideT();to2.disconnect()}},{threshold:.3});to2.observe(csSec)}
+
+  const openM=(id,from)=>{const m=document.getElementById('m-'+id);if(!m)return false;m.hidden=false;m._from=from||document.activeElement;document.body.classList.add('modal-open');const sc=m.querySelector('.modal-scroll');if(sc)sc.scrollTop=0;m.querySelector('.modal-x').focus();try{history.replaceState(null,'','#'+id)}catch(e){}return true};
+  const closeM=m=>{if(!m||m.hidden)return;m.hidden=true;document.body.classList.remove('modal-open');try{history.replaceState(null,'',location.pathname+location.search+'#case-studies')}catch(e){}if(m._from&&m._from.focus)m._from.focus()};
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href="#case-audit"],a[href="#case-kf"]');if(a){e.preventDefault();openM(a.getAttribute('href').slice(1),a);return}const c=e.target.closest('[data-close]');if(c)closeM(c.closest('.modal'))});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal:not([hidden])').forEach(closeM);if(e.key==='Tab'){const m=document.querySelector('.modal:not([hidden])');if(m){const f=[...m.querySelectorAll('a[href],button')];if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}});
+  if(location.hash==='#case-audit'||location.hash==='#case-kf')setTimeout(()=>openM(location.hash.slice(1)),300);
+
 
 
 
