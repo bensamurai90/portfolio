@@ -14,7 +14,7 @@
 <style>
 :root{color-scheme:light;--bg:#ffffff;--alt:#f6f7f9;--ink:#0f172a;--soft:#475569;--muted:#64748b;--line:#e2e8f0;--line-2:#cbd5e1;--blue:#1d4ed8;--blue-d:#1e3a8a;--blue-s:#eff4ff;--navy:#0b1b3a;--r:12px;--max:1120px;--shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.14);--acc-bd:#c9d7fb;--acc-l:#93b4ff;--acc-l-a:rgba(147,180,255,.14);--acc-a12:rgba(29,78,216,.12);--acc-a45:rgba(29,78,216,.45);--acc-a0:rgba(29,78,216,0);--on-dark:#aab6cf;--on-dark-m:#8592ad;--hero-s:#eff4ff}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}
+html{scroll-behavior:smooth;scroll-padding-top:14px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:0;overflow-wrap:break-word;color:var(--ink)}
 a{color:inherit}
@@ -726,6 +726,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.1);padding:
 <style>
 /* ---- mobile polish ---- */
 @media (max-width:600px){
+  html{scroll-padding-top:40px}
   section{padding:52px 0}
   .sec-head{margin-bottom:24px}
   /* experience: drop the timeline rail so cards use full width */
@@ -798,8 +799,13 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.1);padding:
 
 
   const links=[...n.querySelectorAll('a')];
-  const so=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'}):null;
-  if(so)document.querySelectorAll('section[id]').forEach(s=>so.observe(s));
+  const secs=links.map(a=>document.getElementById((a.getAttribute('href')||'').slice(1))).filter(Boolean);
+  let rafA=0;
+  const setOn=()=>{rafA=0;const line=innerHeight*0.35;let cur=null;for(const s of secs){if(s.getBoundingClientRect().top<=line)cur=s}
+    const de=document.documentElement;if(secs.length&&innerHeight+scrollY>=de.scrollHeight-2)cur=secs[secs.length-1];
+    links.forEach(a=>a.classList.toggle('on',!!cur&&a.getAttribute('href')==='#'+cur.id))};
+  addEventListener('scroll',()=>{if(!rafA)rafA=requestAnimationFrame(setOn)},{passive:true});
+  addEventListener('resize',setOn);setOn();
 }
 </script>
 </body>
