@@ -769,8 +769,8 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.1);padding:
   n.addEventListener('click',e=>{if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false')}});
   document.getElementById('yr').textContent=new Date().getFullYear();
   const toast=document.getElementById('toast');
-  let seen=false;try{seen=localStorage.getItem('st-cs-toast')==='1'}catch(e){}
-  const hideT=()=>{if(toast.hidden)return;toast.classList.add('out');setTimeout(()=>{toast.hidden=true;toast.classList.remove('out')},300);try{localStorage.setItem('st-cs-toast','1')}catch(e){}};
+  let seen=false;try{localStorage.removeItem('st-cs-toast')}catch(e){}
+  const hideT=()=>{if(toast.hidden)return;toast.classList.add('out');setTimeout(()=>{toast.hidden=true;toast.classList.remove('out')},300);};
   if(!seen&&location.hash!=='#case-studies'){setTimeout(()=>{toast.hidden=false},2500)}
   toast.addEventListener('click',e=>{if(e.target.closest('.t-x,.t-later,.t-go'))hideT()});
   const csSec=document.getElementById('case-studies');
